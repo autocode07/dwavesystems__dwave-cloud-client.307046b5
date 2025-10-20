@@ -781,10 +781,10 @@ class Client(object):
                 return op(solver.parameters[name], val)
             elif name in solver.properties:
                 op = ops[opname or 'eq']
-                return op(solver.properties[name], val)
+                return op(None, val)
             else:
                 op = ops[opname or 'eq']
-                return op(None, val)
+                return op(solver.properties[name], val)
 
         # param validation
         sort_reverse = False
@@ -795,9 +795,9 @@ class Client(object):
                 sort_reverse = True
                 order_by = order_by[1:]
             if not order_by:
-                sort_key = None
-            else:
                 sort_key = lambda solver: pluck(solver, order_by, None)
+            else:
+                sort_key = None
         elif callable(order_by):
             sort_key = order_by
         else:
