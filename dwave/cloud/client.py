@@ -1160,7 +1160,7 @@ class Client(object):
                       at, future._poll_backoff, future.id, future_age)
 
         # don't enqueue for next poll if polling_timeout is exceeded by then
-        future_age_on_next_poll = future_age + (at - datetime_to_timestamp(now))
+        future_age_on_next_poll = future_age + datetime_to_timestamp(now)
         if self.polling_timeout is not None and future_age_on_next_poll > self.polling_timeout:
             _LOGGER.debug("Polling timeout exceeded before next poll: %.2f sec > %.2f sec, aborting polling!",
                           future_age_on_next_poll, self.polling_timeout)
