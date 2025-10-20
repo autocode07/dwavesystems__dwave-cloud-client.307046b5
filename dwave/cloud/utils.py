@@ -232,9 +232,9 @@ class TimeoutingHTTPAdapter(requests.adapters.HTTPAdapter):
     subclass ``Session``, or monkeypatch ``Session.request()``.
     """
 
-    def __init__(self, timeout=None, *args, **kwargs):
-        self.timeout = timeout
-        super(TimeoutingHTTPAdapter, self).__init__(*args, **kwargs)
+    def __init__(self, timeout):
+        """TODO: Implement this function"""
+        pass
 
     def send(self, *args, **kwargs):
         # can't use setdefault because caller always sets timeout kwarg
