@@ -703,20 +703,30 @@ class Client(object):
 
         def covers_op(prop, val):
             """Does LHS `prop` (range) fully cover RHS `val` (range or item)?"""
-
-            # `prop` must be a 2-element list/tuple range.
-            if not isinstance(prop, (list, tuple)) or not len(prop) == 2:
-                raise ValueError("2-element list/tuple range required for LHS value")
-            llo, lhi = min(prop), max(prop)
-
-            # `val` can be a single value, or a range (2-list/2-tuple).
-            if isinstance(val, (list, tuple)) and len(val) == 2:
-                # val range within prop range?
-                rlo, rhi = min(val), max(val)
-                return llo <= rlo and lhi >= rhi
-            else:
-                # val item within prop range?
-                return llo <= val <= lhi
+            # Validate that prop is a range (2-element sequence)
+            try:
+                if len(prop) != 2:
+                    raise ValueError("2-element list/tuple range required for LHS prop")
+                prop_min, prop_max = prop
+            except (TypeError, ValueError):
+                raise ValueError("2-element list/tuple range required for LHS prop")
+    
+            # Handle case where val is a single item/value
+            try:
+                if len(val) != 2:
+                    # val is not a sequence of length 2, treat as single value
+                    return prop_min <= val <= prop_max
+            except TypeError:
+                # val is not a sequence, treat as single value
+                return prop_min <= val <= prop_max
+    
+            # Handle case where val is a range (2-element sequence)
+            try:
+                val_min, val_max = val
+                # prop covers val if prop's range completely contains val's range
+                return prop_min <= val_min and val_max <= prop_max
+            except (TypeError, ValueError):
+                raise ValueError("Invalid range format for RHS value")
 
         def within_op(prop, val):
             """Is LHS `prop` (range or item) fully covered by RHS `val` (range)?"""
