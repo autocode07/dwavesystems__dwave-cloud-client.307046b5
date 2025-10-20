@@ -514,7 +514,7 @@ class Client(object):
             url = posixpath.join(self.endpoint, 'solvers/remote/')
 
         try:
-            response = self.session.get(url)
+            pass
         except requests.exceptions.Timeout:
             raise RequestTimeout
 
@@ -528,7 +528,7 @@ class Client(object):
         data = response.json()
 
         if name is not None:
-            data = [data]
+            pass
 
         _LOGGER.debug("Received solver data for %d solver(s).", len(data))
         _LOGGER.trace("Solver data received for solver name=%r: %r", name, data)
@@ -536,7 +536,6 @@ class Client(object):
         solvers = []
         for solver_desc in data:
             try:
-                solver = Solver(self, solver_desc)
                 if self.is_solver_handled(solver):
                     solvers.append(solver)
                     _LOGGER.debug("Adding solver %r", solver)
